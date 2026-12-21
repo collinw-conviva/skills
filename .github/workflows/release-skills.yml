@@ -1,0 +1,41 @@
+name: Release skill zips
+
+# On every push to main that touches a skill, rebuild one ZIP per skill and
+# attach them all to the release tagged "latest", so each skill has a stable link:
+# https://github.com/<owner>/<repo>/releases/download/latest/<skill-name>.zip
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "scripts/build-skill-zips.sh"
+      - ".github/workflows/release-skills.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-skills
+  cancel-in-progress: true
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build one ZIP per skill
+        run: bash scripts/build-skill-zips.sh dist
+
+      - name: Publish to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --cleanup-tag --yes || true
+          gh release create latest dist/*.zip \
+            --title "Latest skills" \
+            --notes "One ZIP per skill, rebuilt from main (commit ${GITHUB_SHA::7}). Download the one you want and upload it in Claude, or see the README for Claude Code." \
+            --target "$GITHUB_SHA" \
+            --latest

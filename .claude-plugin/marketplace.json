@@ -9,8 +9,9 @@
   },
   "plugins": [
     {
-      "name": "skills",
-      "description": "Every skill in this repo",
+      "name": "conviva-api-query-builder",
+      "description": "Builds ready-to-run Conviva Insights API v3 requests (Metrics and Sessions) and checks the response matches the request",
+      "version": "1.1.0",
       "source": "./",
       "strict": false,
       "skills": [

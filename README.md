@@ -8,37 +8,37 @@ Everything here has been through a review before it was published. See [PROMOTIN
 
 ## What's here
 
-| Skill | What it does | Status |
-|---|---|---|
-| [conviva-api-query-builder](skills/conviva-api-query-builder) | Builds ready-to-run Conviva Insights API v3 requests (Metrics and Sessions) and checks the response matches the request | stable, v1.1.0 |
+Every skill installs on its own. Pick the one you want; you don't need the rest of the repo.
 
-<!-- Add one row per skill when you promote it. Status: stable, beta or experimental. -->
+| Skill | What it does | Claude apps | Claude Code |
+|---|---|---|---|
+| [conviva-api-query-builder](skills/conviva-api-query-builder) (v1.1.0) | Builds ready-to-run Conviva Insights API v3 requests (Metrics and Sessions) and checks the response matches the request | [Download ZIP](https://github.com/collinw-conviva/skills/releases/download/latest/conviva-api-query-builder.zip) | `/plugin install conviva-api-query-builder@collinw-conviva-skills` |
+
+<!-- Add one row per skill when you promote it. The ZIP link is
+     https://github.com/collinw-conviva/skills/releases/download/latest/SKILL-NAME.zip
+     and is rebuilt automatically on every push to main. -->
 
 ## Install a skill
 
+### Claude apps (claude.ai, desktop, mobile)
+
+1. Click the skill's **Download ZIP** link above. Don't unzip it.
+2. Upload it as Anthropic describes in [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
+3. Turn the skill on. Claude uses it when your request matches its description.
+
+To update, download the ZIP again and upload it over the old one. Each skill's `CHANGELOG.md` says what changed.
+
 ### Claude Code
 
-Easiest: add this repo as a plugin marketplace, then install.
+Add this repo as a plugin marketplace once:
 
 ```
 /plugin marketplace add collinw-conviva/skills
-/plugin install skills@collinw-conviva-skills
 ```
 
-Or copy one skill by hand (available in every project):
+Then install only the skills you want, one at a time, with the command in the table. Each skill is its own plugin, so installing one doesn't bring in the others.
 
-```bash
-git clone https://github.com/collinw-conviva/skills.git
-cp -R skills/skills/SKILL-NAME ~/.claude/skills/
-```
-
-For one project only, copy the folder into that project's `.claude/skills/` folder instead. Restart Claude Code after copying, then ask "what skills do you have?" to confirm it loaded.
-
-### Claude apps (claude.ai, desktop, mobile)
-
-1. Download the skill's folder and zip it, so the ZIP holds `SKILL-NAME/SKILL.md`.
-2. Upload it as Anthropic describes in [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
-3. Turn the skill on. Claude uses it when your request matches its description.
+Or copy one skill by hand: download its ZIP, unzip it into `~/.claude/skills/` (every project) or a project's `.claude/skills/` folder, and restart Claude Code.
 
 ### Claude API
 
@@ -57,9 +57,12 @@ skills/
 template/
   SKILL.md            starting point for a new skill
 .claude-plugin/
-  marketplace.json    lets Claude Code install these skills as a plugin
+  marketplace.json    one Claude Code plugin per skill
 scripts/
   scrub-check.sh      pre-publish scan for things that shouldn't be public
+  build-skill-zips.sh builds one upload-ready ZIP per skill (evals left out)
+.github/workflows/
+  release-skills.yml  rebuilds the ZIPs on every push to main
 PROMOTING.md          checklist for moving a skill in
 ```
 

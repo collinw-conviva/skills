@@ -3,3 +3,4 @@ scripts/private-terms.txt
 __pycache__/
 *.pyc
 .env*
+dist/

@@ -46,14 +46,16 @@ It catches common patterns only. A clean result doesn't replace reading the file
 - [ ] Install it fresh (Claude Code and a Claude app) from this repo's copy, not your private one.
 - [ ] Run it on a made-up example with no access to your internal tools. It should either work or clearly ask for what it needs.
 - [ ] Add a short "Requirements" section if it needs a product account, API access or a specific tool.
-- [ ] Add a row to the table in `README.md`.
-- [ ] Add `"./skills/SKILL-NAME"` to the `skills` list in `.claude-plugin/marketplace.json`.
+- [ ] Add a plugin entry for the skill to `.claude-plugin/marketplace.json` (copy an existing one; plugin name = skill name, `skills` = `["./skills/SKILL-NAME"]`, `version` = the skill's version).
+- [ ] Add the skill's row to the table in `README.md` with its ZIP link and install command.
+- [ ] Run `./scripts/build-skill-zips.sh /tmp/zips` and list the ZIP (`unzip -l /tmp/zips/SKILL-NAME.zip`): it should hold only the skill folder, with no evals, hidden files or caches.
 - [ ] If the skill has its own license, add `LICENSE.txt` in its folder and a `license:` line in its frontmatter.
 
 ## 5. Merge and publish
 
 - [ ] Review the full diff on the branch one last time (`git diff main`), looking only for things that shouldn't be public.
 - [ ] Merge.
+- [ ] Check the Actions tab: the "Release skill zips" run should pass, and the skill's ZIP link should download without signing in.
 
 ## If something slips through
 
