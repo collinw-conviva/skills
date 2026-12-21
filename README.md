@@ -10,7 +10,7 @@ Everything here has been through a review before it was published. See [PROMOTIN
 
 Every skill installs on its own. Pick the one you want; you don't need the rest of the repo.
 
-| Skill | What it does | Claude apps | Claude Code |
+| Skill | What it does | Claude Desktop | Claude Code |
 |---|---|---|---|
 | [conviva-api-query-builder](skills/conviva-api-query-builder) (v1.1.0) | Builds ready-to-run Conviva Insights API v3 requests (Metrics and Sessions) and checks the response matches the request | [Download ZIP](https://github.com/collinw-conviva/skills/releases/download/latest/conviva-api-query-builder.zip) | `/plugin install conviva-api-query-builder@collinw-conviva-skills` |
 
@@ -20,25 +20,41 @@ Every skill installs on its own. Pick the one you want; you don't need the rest 
 
 ## Install a skill
 
-### Claude apps (claude.ai, desktop, mobile)
+### Claude Code (plugin marketplace)
 
-1. Click the skill's **Download ZIP** link above. Don't unzip it.
-2. Upload it as Anthropic describes in [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
-3. Turn the skill on. Claude uses it when your request matches its description.
+This repo is a Claude Code plugin marketplace, and every skill is its own plugin, so you install only what you want.
 
-To update, download the ZIP again and upload it over the old one. Each skill's `CHANGELOG.md` says what changed.
-
-### Claude Code
-
-Add this repo as a plugin marketplace once:
+Add the marketplace once:
 
 ```
 /plugin marketplace add collinw-conviva/skills
 ```
 
-Then install only the skills you want, one at a time, with the command in the table. Each skill is its own plugin, so installing one doesn't bring in the others.
+Then install a skill:
 
-Or copy one skill by hand: download its ZIP, unzip it into `~/.claude/skills/` (every project) or a project's `.claude/skills/` folder, and restart Claude Code.
+```
+/plugin install conviva-api-query-builder@collinw-conviva-skills
+```
+
+Or run `/plugin`, choose **Browse and install plugins**, pick **collinw-conviva-skills**, and choose the skills you want. To get new versions later, run `/plugin marketplace update collinw-conviva-skills`.
+
+### Claude Desktop (and claude.ai)
+
+Download just the skill you want. Each link is one skill, rebuilt automatically whenever it changes:
+
+- [conviva-api-query-builder.zip](https://github.com/collinw-conviva/skills/releases/download/latest/conviva-api-query-builder.zip)
+
+<!-- Add one line per skill: https://github.com/collinw-conviva/skills/releases/download/latest/SKILL-NAME.zip -->
+
+1. Download the ZIP. Don't unzip it.
+2. Upload it as Anthropic describes in [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
+3. Turn the skill on. Claude uses it when your request matches its description.
+
+To update, download the ZIP again and upload it over the old one. Each skill's `CHANGELOG.md` says what changed.
+
+### By hand
+
+Download a skill's ZIP and unzip it into `~/.claude/skills/` (every project) or a project's `.claude/skills/` folder, then restart Claude Code.
 
 ### Claude API
 

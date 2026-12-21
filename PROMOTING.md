@@ -47,7 +47,7 @@ It catches common patterns only. A clean result doesn't replace reading the file
 - [ ] Run it on a made-up example with no access to your internal tools. It should either work or clearly ask for what it needs.
 - [ ] Add a short "Requirements" section if it needs a product account, API access or a specific tool.
 - [ ] Add a plugin entry for the skill to `.claude-plugin/marketplace.json` (copy an existing one; plugin name = skill name, `skills` = `["./skills/SKILL-NAME"]`, `version` = the skill's version).
-- [ ] Add the skill's row to the table in `README.md` with its ZIP link and install command.
+- [ ] Add the skill to `README.md`: a row in the table (ZIP link and install command) and a line in the Claude Desktop download list.
 - [ ] Run `./scripts/build-skill-zips.sh /tmp/zips` and list the ZIP (`unzip -l /tmp/zips/SKILL-NAME.zip`): it should hold only the skill folder, with no evals, hidden files or caches.
 - [ ] If the skill has its own license, add `LICENSE.txt` in its folder and a `license:` line in its frontmatter.
 
