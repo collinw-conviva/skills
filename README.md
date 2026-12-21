@@ -11,6 +11,9 @@ Everything here has been through a review before it was published. See [PROMOTIN
 Every skill installs on its own. Pick the one you want; you don't need the rest of the repo.
 
 <!-- BEGIN SKILLS TABLE (generated) -->
+| Skill | What it does | Claude Desktop | Claude Code |
+|---|---|---|---|
+| [conviva-api-query-builder](skills/conviva-api-query-builder) (v1.1.0) | Builds ready-to-run Conviva Insights API v3 GET requests (Metrics V3 and Sessions V3) for a Conviva c3 account, for Postman or any HTTP client, and checks the response matches the request. | [Download ZIP](https://github.com/collinw-conviva/skills/releases/download/latest/conviva-api-query-builder.zip) | `/plugin install conviva-api-query-builder@collinw-conviva-skills` |
 <!-- END SKILLS TABLE -->
 
 The table and the download list below are generated from each skill's SKILL.md on every push. Don't edit them by hand.
@@ -40,6 +43,7 @@ Or run `/plugin`, choose **Browse and install plugins**, pick **collinw-conviva-
 Download just the skill you want. Each link is one skill, rebuilt automatically whenever it changes:
 
 <!-- BEGIN DESKTOP LINKS (generated) -->
+- [conviva-api-query-builder.zip](https://github.com/collinw-conviva/skills/releases/download/latest/conviva-api-query-builder.zip) (v1.1.0)
 <!-- END DESKTOP LINKS -->
 
 1. Download the ZIP. Don't unzip it.
