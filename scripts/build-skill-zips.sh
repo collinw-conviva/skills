@@ -6,6 +6,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 out="${1:-$root/dist}"
 rm -rf "$out"; mkdir -p "$out"
+out="$(cd "$out" && pwd)"   # absolute, because we cd below
 cd "$root/skills"
 for dir in */; do
   name="${dir%/}"
