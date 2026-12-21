@@ -1,0 +1,5 @@
+# Copy to scripts/private-terms.txt (gitignored) and add one term per line.
+# Customer names, internal codenames, colleagues' names, internal hostnames.
+# Matching is case-sensitive extended regex; use (?i) is not supported, so add variants.
+ExampleCustomer
+example-codename

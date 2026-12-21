@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: viewer-sessions-with-tag
+expected_outcome: |
+  Explains that Viewer Sessions can't filter by tag server-side and gives the two-step approach: a viewer sessions request by viewer_id with a 3-day range and limit 500, then client-side filtering on tags.custom_tags.appVersion.

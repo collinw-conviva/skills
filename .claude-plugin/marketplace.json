@@ -1,0 +1,21 @@
+{
+  "name": "collinw-conviva-skills",
+  "owner": {
+    "name": "collinw-conviva"
+  },
+  "metadata": {
+    "description": "Skills promoted from my private collection after review",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "skills",
+      "description": "Every skill in this repo",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/conviva-api-query-builder"
+      ]
+    }
+  ]
+}
