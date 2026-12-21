@@ -10,13 +10,10 @@ Everything here has been through a review before it was published. See [PROMOTIN
 
 Every skill installs on its own. Pick the one you want; you don't need the rest of the repo.
 
-| Skill | What it does | Claude Desktop | Claude Code |
-|---|---|---|---|
-| [conviva-api-query-builder](skills/conviva-api-query-builder) (v1.1.0) | Builds ready-to-run Conviva Insights API v3 requests (Metrics and Sessions) and checks the response matches the request | [Download ZIP](https://github.com/collinw-conviva/skills/releases/download/latest/conviva-api-query-builder.zip) | `/plugin install conviva-api-query-builder@collinw-conviva-skills` |
+<!-- BEGIN SKILLS TABLE (generated) -->
+<!-- END SKILLS TABLE -->
 
-<!-- Add one row per skill when you promote it. The ZIP link is
-     https://github.com/collinw-conviva/skills/releases/download/latest/SKILL-NAME.zip
-     and is rebuilt automatically on every push to main. -->
+The table and the download list below are generated from each skill's SKILL.md on every push. Don't edit them by hand.
 
 ## Install a skill
 
@@ -42,9 +39,8 @@ Or run `/plugin`, choose **Browse and install plugins**, pick **collinw-conviva-
 
 Download just the skill you want. Each link is one skill, rebuilt automatically whenever it changes:
 
-- [conviva-api-query-builder.zip](https://github.com/collinw-conviva/skills/releases/download/latest/conviva-api-query-builder.zip)
-
-<!-- Add one line per skill: https://github.com/collinw-conviva/skills/releases/download/latest/SKILL-NAME.zip -->
+<!-- BEGIN DESKTOP LINKS (generated) -->
+<!-- END DESKTOP LINKS -->
 
 1. Download the ZIP. Don't unzip it.
 2. Upload it as Anthropic describes in [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
@@ -77,8 +73,9 @@ template/
 scripts/
   scrub-check.sh      pre-publish scan for things that shouldn't be public
   build-skill-zips.sh builds one upload-ready ZIP per skill (evals left out)
+  generate-catalog.py checks each skill and writes the README table and marketplace entries
 .github/workflows/
-  release-skills.yml  rebuilds the ZIPs on every push to main
+  release-skills.yml  on every push to main: regenerates the catalog, rebuilds the ZIPs
 PROMOTING.md          checklist for moving a skill in
 ```
 

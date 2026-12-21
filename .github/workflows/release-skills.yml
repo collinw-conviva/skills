@@ -1,8 +1,12 @@
-name: Release skill zips
+name: Publish skills
 
-# On every push to main that touches a skill, rebuild one ZIP per skill and
-# attach them all to the release tagged "latest", so each skill has a stable link:
-# https://github.com/<owner>/<repo>/releases/download/latest/<skill-name>.zip
+# On every push to main that touches a skill:
+# 1. Check each skill's SKILL.md and regenerate the marketplace file and the
+#    README's skills table and download list from the skills/ folder.
+#    If they changed, commit them back to main.
+# 2. Build one ZIP per skill and attach them all to the release tagged "latest",
+#    so each skill keeps a stable link:
+#    https://github.com/<owner>/<repo>/releases/download/latest/<skill-name>.zip
 
 on:
   push:
@@ -10,6 +14,7 @@ on:
     paths:
       - "skills/**"
       - "scripts/build-skill-zips.sh"
+      - "scripts/generate-catalog.py"
       - ".github/workflows/release-skills.yml"
   workflow_dispatch:
 
@@ -17,14 +22,35 @@ permissions:
   contents: write
 
 concurrency:
-  group: release-skills
-  cancel-in-progress: true
+  group: publish-skills
+  cancel-in-progress: false
 
 jobs:
-  release:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Check skills and regenerate the catalog
+        run: |
+          pip install --quiet pyyaml
+          python scripts/generate-catalog.py
+
+      - name: Commit catalog changes
+        run: |
+          if git diff --quiet -- README.md .claude-plugin/marketplace.json; then
+            echo "Catalog already up to date"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md .claude-plugin/marketplace.json
+            git commit -m "Update skills catalog from skills/"
+            git push
+          fi
 
       - name: Build one ZIP per skill
         run: bash scripts/build-skill-zips.sh dist
@@ -33,9 +59,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          sha="$(git rev-parse HEAD)"
           gh release delete latest --cleanup-tag --yes || true
           gh release create latest dist/*.zip \
             --title "Latest skills" \
-            --notes "One ZIP per skill, rebuilt from main (commit ${GITHUB_SHA::7}). Download the one you want and upload it in Claude, or see the README for Claude Code." \
-            --target "$GITHUB_SHA" \
+            --notes "One ZIP per skill, rebuilt from main (commit ${sha::7}). Download the one you want and upload it in Claude, or see the README for Claude Code." \
+            --target "$sha" \
             --latest

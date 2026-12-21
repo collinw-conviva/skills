@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "conviva-api-query-builder",
-      "description": "Builds ready-to-run Conviva Insights API v3 requests (Metrics and Sessions) and checks the response matches the request",
+      "description": "Builds ready-to-run Conviva Insights API v3 GET requests (Metrics V3 and Sessions V3) for a Conviva c3 account, for Postman or any HTTP client, and checks the response matches the request.",
       "version": "1.1.0",
       "source": "./",
       "strict": false,

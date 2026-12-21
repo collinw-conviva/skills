@@ -2,7 +2,9 @@
 
 This repo is public. Anyone with the link can read every line, every file and every past commit. Promoting a skill means **copying** a cleaned version in. Never fork, mirror or push from the private skills repo, and never copy a skill folder in without going through this list.
 
-Work on a branch, run the checks, then merge. Once something is pushed to a public repo, assume it has been copied, even if you delete it later.
+Work on a branch, run the checks, then merge.
+
+**Short version:** drop the clean skill folder into `skills/`, run `./scripts/scrub-check.sh skills/SKILL-NAME` and `python3 scripts/generate-catalog.py`, then merge. The marketplace entry, README row and download ZIP follow on their own. Once something is pushed to a public repo, assume it has been copied, even if you delete it later.
 
 ## 1. Decide it belongs here
 
@@ -15,7 +17,7 @@ Work on a branch, run the checks, then merge. Once something is pushed to a publ
 - [ ] Copy the skill folder from the private repo into `skills/SKILL-NAME/` on a new branch. Copy files, not git history.
 - [ ] Delete anything the public version doesn't need: eval runs, test data, logs, caches (`__pycache__`, `.DS_Store`), drafts.
 - [ ] Replace account-specific setup with a step that asks the user for their own values (see `template/SKILL.md`).
-- [ ] Check the frontmatter against the rules in `README.md`: allowed keys only (move a `version` under `metadata`), `name` matches the folder, description quoted if it has a colon.
+- [ ] Set `metadata.version` in the frontmatter (start at 1.0.0) and quote the description if it has a colon.
 - [ ] Make sure the folder holds exactly one `SKILL.md`.
 
 ## 3. Scrub for anything that isn't public
@@ -39,23 +41,30 @@ Then run the automated check:
 
 It catches common patterns only. A clean result doesn't replace reading the files.
 
-## 4. Make it work for a stranger
+## 4. Check it
 
-- [ ] Run the validator from Anthropic's skill-creator skill: `python3 PATH-TO/skill-creator/scripts/quick_validate.py skills/SKILL-NAME`. It must say the skill is valid.
+- [ ] Run the catalog check. It validates every skill's frontmatter (allowed keys, `name` matches the folder, description length, `metadata.version` set, one `SKILL.md`) and updates the README and marketplace entries:
 
-- [ ] Install it fresh (Claude Code and a Claude app) from this repo's copy, not your private one.
-- [ ] Run it on a made-up example with no access to your internal tools. It should either work or clearly ask for what it needs.
-- [ ] Add a short "Requirements" section if it needs a product account, API access or a specific tool.
-- [ ] Add a plugin entry for the skill to `.claude-plugin/marketplace.json` (copy an existing one; plugin name = skill name, `skills` = `["./skills/SKILL-NAME"]`, `version` = the skill's version).
-- [ ] Add the skill to `README.md`: a row in the table (ZIP link and install command) and a line in the Claude Desktop download list.
+```bash
+pip install pyyaml   # once
+python3 scripts/generate-catalog.py
+```
+
 - [ ] Run `./scripts/build-skill-zips.sh /tmp/zips` and list the ZIP (`unzip -l /tmp/zips/SKILL-NAME.zip`): it should hold only the skill folder, with no evals, hidden files or caches.
-- [ ] If the skill has its own license, add `LICENSE.txt` in its folder and a `license:` line in its frontmatter.
+- [ ] Install it fresh from the ZIP in a Claude app, and try it on a made-up example with no access to your internal tools. It should either work or clearly ask for what it needs.
+- [ ] Add a short "Requirements" section to SKILL.md if it needs a product account, API access or a specific tool.
+- [ ] Add `CHANGELOG.md` in the skill folder, starting at its current version.
 
 ## 5. Merge and publish
 
 - [ ] Review the full diff on the branch one last time (`git diff main`), looking only for things that shouldn't be public.
-- [ ] Merge.
-- [ ] Check the Actions tab: the "Release skill zips" run should pass, and the skill's ZIP link should download without signing in.
+- [ ] Merge. You don't need to touch the README table, the download list or `marketplace.json`: on every push to main, the "Publish skills" workflow regenerates them from the skills folder, then builds the skill's ZIP.
+- [ ] Check the Actions tab: the run should pass, and the skill's ZIP link (`https://github.com/collinw-conviva/skills/releases/download/latest/SKILL-NAME.zip`) should download without signing in.
+- [ ] If the skill has its own license, add `LICENSE.txt` in its folder and a `license:` line in its frontmatter.
+
+## Updating a skill
+
+Change the skill, bump `metadata.version` in its SKILL.md (patch for wording, minor for new capability or a description change, major for different behavior), add a `CHANGELOG.md` entry, run the scrub and catalog check, and merge. The workflow updates the version in the README and marketplace and rebuilds the ZIP at the same link.
 
 ## If something slips through
 
